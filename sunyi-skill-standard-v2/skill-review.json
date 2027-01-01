@@ -1,0 +1,168 @@
+{
+  "skill": "sunyi-skill-standard-v2",
+  "version": "2.1.1",
+  "content_hash": "bca183f952b990e8c295732bf19dd6bf1b57775ec5d4f7c70ca0837fa0e9036a",
+  "reviewed_at": "2027-01-02T01:57:41.594012+09:00",
+  "evaluator": {
+    "platform": "Codex desktop on macOS",
+    "model": "GPT-6",
+    "rubric_version": "S13-2.1.1"
+  },
+  "structural_review": {
+    "result": "PASS",
+    "evidence": "Python 3.9.6 and 3.15.3 each passed 192 self-test assertions and precheck against 2.1.0. Existing core gate functions AST-identical; new administrative lifecycle positive/negative cases passed. Expected S7/S10/S19, section and support-file REVIEW notices directly inspected."
+  },
+  "semantic_review": {
+    "purpose": {
+      "pass": true,
+      "evidence": "Owner requested enforcement of previously omitted bookkeeping and background execution where supported. Existing governed-task scope retained; lifecycle commands operationalise existing record/output/verification obligations without claiming universal host control."
+    },
+    "routing": {
+      "pass": true,
+      "evidence": "Invocation description and exclusions unchanged. A run is one governed task, not every tool call or casual chat. New IDs are required for new tasks; only unfinished runs can resume. No unrelated skill or global host settings modified."
+    },
+    "completion": {
+      "pass": true,
+      "evidence": "run-start creates journals and full original/editable copies; checks/tests with run ID and run-note update actual progress. run-finish requires the style decision, untouched source snapshot, final content check, saved-byte equality and exact original/current review archives before completed journals. run-status --require-complete independently revalidates receipts without repairing them. True first releases use explicit initial mode and never invent prior approval."
+    },
+    "failure": {
+      "pass": true,
+      "evidence": "Negative cases block missing style decisions, changed original snapshots, archive conflicts, unsaved destinations, wrong/missing runs, completed-run reuse, concurrent writers, archive symlink escape and implicit/volatile persistence. Failed checks and administrative failures persist as blocked/failed. Missing archives invalidate completed receipts. First-release mode rejects approved source evidence."
+    },
+    "preservation": {
+      "pass": true,
+      "evidence": "Current user configuration bytes unchanged. Existing checker gates, link parser, hashing, schema, profile and settings functions unchanged. Complete 2.1.0 source snapshot preserved and original approved review archived at run start. History retained verbatim; current README, guide and template updated only for administration. Seven-file layout retained."
+    },
+    "isolation": {
+      "pass": true,
+      "evidence": "All failure/initial/audit/release fixtures were temporary. Actual administration uses external runs/working/reviews under a fresh task ID. No outputs or personal settings added to release content. Host hook trust/configuration not changed; jobs do not promise post-turn execution."
+    },
+    "dependencies": {
+      "pass": true,
+      "evidence": "Only contextlib and uuid standard-library imports added. No required skill, service, proprietary scorer or daemon. Supported background command sessions are optional; dependency-ordered or unsupported work runs sequentially. Hook use requires separately trusted host integration."
+    },
+    "implementation": {
+      "pass": true,
+      "evidence": "Direct style/prose review performed with style_skill unset; optional provider skipped. New lifecycle functions tested in audit, changed release and initial release modes; CLI integration and read-only completion validation covered. Actual validation ran in recorded background terminal 72850 and was joined before release completion. Final administrative receipt is external to avoid circular changes to the archived review."
+    }
+  },
+  "behavioural_review": [
+    {
+      "case": "Cross-runtime regression",
+      "result": "PASS",
+      "observed": "Python 3.9.6 and 3.15.3 each passed 192 assertions and precheck, preserving all former 158 cases and adding 34 administrative assertions."
+    },
+    {
+      "case": "Administrative lifecycle success",
+      "result": "PASS",
+      "observed": "Start wrote both journals, complete original/editable snapshots and verified original evidence. Phase checks and review decisions were recorded. Audit, saved changed release and explicit initial release completed with exact applicable review archives."
+    },
+    {
+      "case": "Administrative completion failure paths",
+      "result": "PASS",
+      "observed": "Missing style/archives/journals, modified snapshots, archive conflicts, wrong or unsaved targets, reused IDs, concurrent writers, symlink escapes and missing persistent root blocked completion. Conflicts and corrupt artifacts were not overwritten or silently repaired."
+    },
+    {
+      "case": "Host execution and scope",
+      "result": "PASS",
+      "observed": "Finite background session 72850 was recorded, returned successful cross-runtime results and was joined. Existing core functions AST-identical; HTML structure/22 anchors, CSS/JS, history, README JSON and config bytes checked. No global hooks installed."
+    }
+  ],
+  "comparison": {
+    "result": "better",
+    "reason": "Replaces an easy-to-miss archival instruction with concrete run records, snapshots, exact archive verification and a completion receipt, while keeping host limits and sequential fallback explicit. This patch tightens existing administrative duties rather than claiming the skill can force arbitrary host execution."
+  },
+  "scoring": {
+    "scorer": null,
+    "rubric_version": null,
+    "score": null,
+    "reason": "No compatible external numerical scorer available. Observed local regression and direct review results recorded without inventing a score."
+  },
+  "findings": [
+    {
+      "scope": "host enforcement",
+      "detail": "Instructions and optional CLI gates cannot force an agent or host to invoke them. Trusted synchronous host hooks can add enforcement, but installation/trust/session-to-run mapping is separate. Async hooks cannot block and are cancelled at session end. No global hooks installed."
+    },
+    {
+      "scope": "background execution",
+      "detail": "Supported finite command sessions may overlap independent work. Completion must join required jobs and verify actual artifacts. No claim of execution after this turn or universal Cowork job support."
+    },
+    {
+      "scope": "evidence",
+      "detail": "Lifecycle receipts establish administrative consistency, not authenticated authorship or automated semantic correctness. Failed/blocked runs stay visible. Genuine first releases explicitly omit inapplicable prior evidence rather than fabricate it."
+    },
+    {
+      "scope": "rendering",
+      "detail": "Guide structure/links verified and CSS/JS unchanged. Rendered browser and print layout not reverified."
+    }
+  ],
+  "waivers": [],
+  "status": "approved",
+  "review_scope": {
+    "file_hashes": {
+      "README.md": "c0d81784b2a8aff08b0ac8d437109eafc8c4d7ef5534096594110d611bce9774",
+      "SKILL.md": "431998f94eed09ca50c430b88d9a56508975d1dc2ef029457a3b6fd51ca247f5",
+      "references/CHANGES.md": "5fb1a35cc6a95e4112dd6012b5003b288b00da1c025fdd6cc431a0f6c0df92a5",
+      "references/readme-template.md": "8095354a6459c3031705724d85fb11d43cce2b061145f193d07800eeb2a71805",
+      "references/standard-guide.html": "2c217a9774f83fae95af5216bf709e489afe20072f97e96c04a39686aa23d9f8",
+      "scripts/check.py": "3464af1e3b9c89f0d1625395348f1e04a35f23b69e69d532fa341f7fb849c698"
+    },
+    "rule_hashes": {
+      "S0": "323f1b8c8c4d14b7558778861f2de9ce0ee0c0b27d8ce8dc90bfb657790dbee4",
+      "S1": "80ab957391222431b6a9c46f36b8e08547862b9f54495678752e70a53f8884ab",
+      "S2": "f9d733a2acd2f58e4e0842841abf449616ac2e31f1fc99ea03aef05ee02da60e",
+      "S3": "69c6f507eb14ba2281554bc321853b6fb4258333275caf411e06f9bb3c270d4a",
+      "S4": "f746bc2f557b640bdd5a0bf0ee79c903a154b2e87d1650d39e6ab6a2aae37d0e",
+      "S5": "8a1cd1b761ffe6df9c7cb54425019564f6d85a6b42ad45332da6224552e75466",
+      "S6": "6a46a352695a17682b561dea8d27fe075511024cb6c13e38f1138d98a62868be",
+      "S7": "25eb352cd1a99d8c87259d925d0e70705527f666e95f5b0359a311b85d3ce829",
+      "S8": "9ca5d91fc683f9cfe069901d060fab7a1a0a68fccd3ff3d5d67c816a5ad93b2e",
+      "S9": "70e88f82bc921975a7633ceb0a13fe23d499c1d597cc26b33021350bebce5b93",
+      "S10": "18ec9cf44dc925bd9d0a0cb051bf906374f8aeee66e4110d6898376b8afbdc7e",
+      "S11": "41a41e85e469fe3f5d9a9608562c44535075bd702c4e578be52e4076a309b17b",
+      "S12": "ab9ba87cf812eab21a0557a5e33b8e414536f32676a00d9be77e9fa04ea49049",
+      "S13": "544fbc828fd344f2f740cbf58e1a253052c1d8f202d94db34b39610cc9a323f0",
+      "S14": "daa4b62a41cda85e19f9896a6f536fe207a21c8e1a19ed1ed479041ee949174a",
+      "S15": "f103f523bfb4ad623caf5a85722244a7ebb7a877fcdab5055b0cfed3c7349ee4",
+      "S16": "2c0bf1e3f09f1cd18974eff47d4764fa3d5fee3252f25fd0fedbd3ea9503b47e",
+      "S17": "084099e49ebc77d96ee126cc3bdcacf4d517da50ec4e90a686e7ee7929aa9e28",
+      "S18": "077a22906798064dbaa720d8eec93211d0abee6f09f986b2109b1be064c7859b",
+      "S19": "463c879dcb78740aa666cd1ed6f9acd85864a53b8543ce05c7bff2dd2207ab14",
+      "S20": "0e7354d85824e850561d8e66850f389f34d746f06063ebc9c809815d775d5eb7",
+      "S21": "e73007116ddf9c99e4fac9bc1d570b3ddd7b2b46f00e57a8aa690374dc60e394"
+    }
+  },
+  "previous_release": {
+    "version": "2.1.0",
+    "content_hash": "e9f8ad283efe792a010c975e10830b2a8f50d7a29ab5e8d259159cd5e8def91b",
+    "reviewed_at": "2027-01-02T01:36:36.619397+09:00"
+  },
+  "rule_changes": {
+    "added": [],
+    "removed": [],
+    "modified": [
+      "S10",
+      "S19",
+      "S7"
+    ],
+    "reason": "Owner requested a patch that makes existing S7/S10/S19 administrative obligations concrete: fresh run IDs, phase journals, source/editable snapshots, exact review archival and verified completion. Background execution is conditional on actual host support and must be joined; no global host hooks installed."
+  },
+  "external_validation": [
+    {
+      "source": "User-provided Cowork feedback in the conversation",
+      "release": "2.0.9",
+      "reported_self_tests": 125,
+      "reported_previous_release": "2.0.8",
+      "reported_outcome": "All four fixes confirmed; no adoption-blocking issue found; output/rule deletion/hash substitution cases rechecked.",
+      "raw_execution_logs_provided": false,
+      "external_runtime_version": null,
+      "independently_executed_by_this_agent": false,
+      "applies_to_current_release": false
+    }
+  ],
+  "administration": {
+    "run_id": "20270102-admin-211",
+    "receipt": "External runs/20270102-admin-211/run.json",
+    "completion_gate": "run-finish followed by run-status --require-complete; receipt verified outside the release record"
+  }
+}

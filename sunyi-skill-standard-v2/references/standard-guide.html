@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-look="primer">
+<head>
+<meta charset="UTF-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<script>/* theme before first paint: apply the saved mode before the CSS renders and hold transitions until the first frame (sunyi-single-html 1.4.4) */(function(){var r=document.documentElement;try{var t=localStorage.getItem('doc-theme');if(t==='light'||t==='dark')r.setAttribute('data-theme',t);}catch(e){}r.classList.add('theme-init');})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal skill standard V2 application guide</title>
+<style>
+/* ===========================================================
+   1. THEME TOKENS — DARK (default) + BRIGHT
+   =========================================================== */
+:root{
+  --page-bg:#05070A;
+  --doc-bg:#0E1116;
+  --panel:#161C25;
+  --line:#242C39;
+  --line-soft:#1C232E;
+
+  --fg:#F1ECE3;
+  --fg-2:#C6CDD8;
+  --mut:#8B95A6;
+  --dim:#70798A;
+
+  --A:#F2B138;
+  --B:#7BD3E8;
+  --C:#4C8DF0;
+  --D:#46C08D;
+
+  --wash-1:rgba(76,169,240,.13);
+  --wash-2:rgba(169,139,240,.09);
+  --dots:rgba(255,255,255,.05);
+  --mark:rgba(76,169,240,.32);
+  --p1:#F4B6C2;--p2:#B5D8F7;--p3:#BDE6C8;--p4:#F7D9A8;--p5:#D3C4F2;--p6:#A8E3E0; /* pastel TOC lines */
+
+  /* MANDATORY FONT — Microsoft GothicNeo everywhere */
+  --ko:'Microsoft GothicNeo','MS Gothic Neo','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --la:'Microsoft GothicNeo','MS Gothic Neo','Apple SD Gothic Neo','Segoe UI',sans-serif;
+  --mo:'Microsoft GothicNeo','MS Gothic Neo','Apple SD Gothic Neo','Segoe UI',sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+html[data-theme="light"]{
+  --page-bg:#E7E4DD;
+  --doc-bg:#FBFAF7;
+  --panel:#FFFFFF;
+  --line:#D8D3C9;
+  --line-soft:#E6E2D9;
+
+  --fg:#14181F;
+  --fg-2:#39414E;
+  --mut:#545D6D;
+  --dim:#5D6573;
+
+  --A:#996C05;
+  --B:#1E7F9B;
+  --C:#1D5FCB;
+  --D:#1C8A5D;
+
+  --wash-1:rgba(29,95,203,.09);
+  --wash-2:rgba(91,69,196,.07);
+  --dots:rgba(0,0,0,.05);
+  --mark:rgba(29,95,203,.20);
+  --p1:#E39AAA;--p2:#8DBCE6;--p3:#8FCB9F;--p4:#E3B871;--p5:#B39FE0;--p6:#76C6C1;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:var(--page-bg);}
+body{
+  min-height:100%;
+  font-family:var(--ko);
+  color:var(--fg-2);
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1100px 600px at 14% 2%,var(--wash-1),transparent 62%),
+    radial-gradient(820px 480px at 94% 96%,var(--wash-2),transparent 60%),
+    radial-gradient(circle,var(--dots) 1px,transparent 1px) 0 0/34px 34px,
+    var(--page-bg);
+  background-attachment:fixed;
+  transition:background-color .35s var(--ease),color .35s var(--ease);
+}
+img,svg{max-width:100%;}
+
+/* ===========================================================
+   2. DOCUMENT FRAME
+   =========================================================== */
+.doc{max-width:1080px;margin:0 auto;padding:56px 40px 96px;}
+
+.chrome{display:flex;justify-content:space-between;align-items:center;gap:24px;
+  padding-bottom:16px;border-bottom:1px solid var(--line);}
+.chrome b{font-family:var(--mo);font-weight:700;font-size:13px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--fg);}
+.chrome i{font-style:normal;font-family:var(--mo);font-size:12px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mut);text-align:right;}
+
+.kick{display:flex;align-items:center;gap:12px;font-family:var(--mo);font-size:12px;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-top:44px;}
+.kick s{width:36px;height:3px;background:var(--B);display:inline-block;text-decoration:none;}
+
+h1{font-family:var(--ko);font-weight:700;font-size:38px;line-height:1.18;
+  letter-spacing:-.03em;color:var(--fg);margin-top:16px;}
+h1 u{text-decoration:none;background:linear-gradient(transparent 74%,var(--mark) 74%);}
+.en{font-family:var(--la);font-weight:800;font-size:18px;letter-spacing:-.01em;color:var(--mut);
+  text-transform:uppercase;margin-top:14px;}
+.lede{font-family:var(--ko);font-weight:300;font-size:20px;line-height:1.66;color:var(--fg-2);
+  margin-top:18px;max-width:820px;}
+.lede b{font-weight:600;color:var(--fg);}
+.spine{height:5px;border-radius:3px;margin-top:26px;background:var(--C);width:180px;}
+
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px;}
+.cell{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:18px 22px;}
+.label{font-family:var(--mo);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);}
+.cell .v{font-family:var(--ko);font-weight:700;font-size:20px;line-height:1.3;color:var(--fg);
+  margin-top:8px;letter-spacing:-.02em;}
+
+/* ===========================================================
+   2b. TABLE OF CONTENTS + BACK-TO-TOC LINK
+   =========================================================== */
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:4px;
+  padding:22px 26px;margin-top:34px;}
+.toc-list{list-style:none;margin:14px 0 0;padding:0;
+  /* flexible columns: up to 3 at full width, 2 when narrower, 1 on a phone — no media query needed */
+  column-count:3;column-width:220px;column-gap:32px;column-rule:1px dashed var(--p5);}
+/* padding, not margin: a margin is dropped at a column break, which left the first column lower than the others */
+.toc-list li{font-family:var(--ko);font-size:16px;line-height:1.5;margin:0;padding:4px 0;break-inside:avoid;page-break-inside:avoid;}
+.toc-list a{display:flex;align-items:baseline;gap:10px;padding:8px 0 7px;color:var(--fg-2);
+  font-weight:500;text-decoration:none;border-bottom:2px solid var(--pc,var(--p2));}
+/* pastel underline per entry, cycling through 6 colours; the number takes a tint of it that stays
+   readable (4.5:1) in every look, in dark, bright and print */
+.toc-list li:nth-child(6n+1){--pc:var(--p1);}
+.toc-list li:nth-child(6n+2){--pc:var(--p2);}
+.toc-list li:nth-child(6n+3){--pc:var(--p3);}
+.toc-list li:nth-child(6n+4){--pc:var(--p4);}
+.toc-list li:nth-child(6n+5){--pc:var(--p5);}
+.toc-list li:nth-child(6n+6){--pc:var(--p6);}
+.toc-list .n{flex:none;font-family:var(--mo);font-weight:800;font-size:13px;
+  color:color-mix(in srgb,var(--pc,var(--C)) 32%,var(--fg));min-width:20px;}
+.toc-list a:hover{color:var(--fg);border-bottom-color:var(--C);}
+.toc-list a:hover .n{color:var(--C);}
+.toc-back{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);text-align:right;}
+.toc-back a{font-family:var(--mo);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--mut);text-decoration:none;border-bottom:none;font-weight:700;}
+.toc-back a:hover{color:var(--C);}
+@media print{.toc-back{display:none;}}
+
+/* ===========================================================
+   3. SECTIONS
+   =========================================================== */
+section{margin-top:56px;}
+h2{font-family:var(--ko);font-weight:700;font-size:32px;line-height:1.2;letter-spacing:-.03em;
+  color:var(--fg);display:flex;align-items:center;gap:14px;
+  padding-bottom:14px;border-bottom:1px solid var(--line);}
+h2 .num{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--C);color:var(--C);
+  font-family:var(--la);font-weight:800;font-size:16px;
+  display:inline-flex;align-items:center;justify-content:center;letter-spacing:0;}
+h3{font-family:var(--ko);font-weight:600;font-size:19px;letter-spacing:-.02em;color:var(--fg);
+  margin:32px 0 10px;}
+p{font-family:var(--ko);font-weight:300;font-size:18px;line-height:1.72;color:var(--fg-2);margin-top:14px;}
+p b,li b,td b{font-weight:600;color:var(--fg);}
+ul,ol{margin:14px 0 0 22px;}
+li{font-family:var(--ko);font-weight:300;font-size:18px;line-height:1.7;color:var(--fg-2);margin:8px 0;}
+a{color:var(--C);text-decoration:none;border-bottom:1px solid var(--line);}
+a:hover{border-bottom-color:var(--C);}
+code{font-family:var(--mo);font-size:15px;background:var(--panel);border:1px solid var(--line);
+  border-radius:3px;padding:1px 7px;color:var(--B);white-space:nowrap;}
+
+.checklist{list-style:none;margin-left:0;}
+.checklist li{position:relative;padding-left:30px;}
+.checklist li:before{content:"";position:absolute;left:0;top:9px;width:14px;height:14px;
+  border:1.5px solid var(--D);border-radius:3px;}
+
+/* ===========================================================
+   4. CALLOUTS
+   =========================================================== */
+.note{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--C);
+  border-radius:4px;padding:18px 24px;margin-top:22px;}
+.note.warn{border-left-color:var(--A);}
+.note .label{margin-bottom:6px;color:var(--C);}
+.note.warn .label{color:var(--A);}
+.note p{margin-top:4px;font-size:17px;}
+
+/* ===========================================================
+   5. TABLES
+   =========================================================== */
+.tblwrap{margin-top:20px;overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+th{font-family:var(--mo);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);
+  text-align:left;padding:0 16px 12px;border-bottom:1px solid var(--line);font-weight:400;white-space:nowrap;}
+td{font-family:var(--ko);font-weight:400;font-size:16px;color:var(--fg-2);padding:16px;
+  border-bottom:1px solid var(--line-soft);vertical-align:top;letter-spacing:-.01em;}
+
+/* ===========================================================
+   6. FIGURES — screenshot frames
+   =========================================================== */
+figure.fig{margin-top:22px;background:var(--panel);border:1px solid var(--line);
+  border-radius:4px;overflow:hidden;}
+.fig .bar{display:flex;align-items:center;gap:10px;padding:10px 16px;
+  border-bottom:1px solid var(--line);font-family:var(--mo);font-size:12px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--mut);}
+.fig .bar s{width:9px;height:9px;border-radius:50%;background:var(--dim);display:inline-block;
+  text-decoration:none;flex:none;}
+.fig .body{padding:22px 24px;}
+.fig .body .t{font-family:var(--ko);font-weight:600;font-size:18px;color:var(--fg);}
+.fig .body .s{font-family:var(--ko);font-weight:300;font-size:15px;color:var(--mut);
+  text-decoration:none;display:block;margin-top:4px;}
+.fig .field{border:1px solid var(--line);border-radius:4px;padding:11px 14px;margin-top:14px;
+  font-family:var(--ko);font-size:15px;color:var(--mut);background:var(--doc-bg);}
+.fig .btn{display:inline-block;margin-top:14px;padding:8px 20px;border-radius:4px;
+  font-family:var(--mo);font-size:13px;letter-spacing:.06em;background:var(--C);color:#fff;}
+.fig .btn.ghost{background:transparent;border:1px solid var(--C);color:var(--C);margin-left:10px;}
+/* Real screenshot: size to its own natural resolution (capped to the frame width), never force-stretch —
+   a narrow/small capture must not be blown up to match a wide one, or the two look mismatched side by side. */
+figure.fig>img{display:block;margin:0 auto;max-width:100%;height:auto;background:var(--doc-bg);}
+figcaption{padding:12px 16px;border-top:1px solid var(--line-soft);
+  font-family:var(--ko);font-weight:300;font-size:14px;color:var(--mut);}
+
+/* ===========================================================
+   7. FOOTER BREADCRUMB — very small type
+   =========================================================== */
+.foot{margin-top:64px;padding-top:14px;border-top:1px solid var(--line);
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+  font-family:var(--mo);font-size:10.5px;letter-spacing:.06em;color:var(--dim);}
+.foot svg{flex:none;width:12px;height:12px;}
+.foot .sep{opacity:.55;}
+/* skill version stamp — its own last line, smaller than the breadcrumb above it */
+.ver{margin-top:8px;text-align:center;font-family:var(--mo);font-size:9.5px;
+  letter-spacing:.05em;color:var(--dim);}
+
+/* ===========================================================
+   8. THEME TOGGLE — top-right, 30px, dark / bright
+   =========================================================== */
+.theme-toggle{position:fixed;top:16px;right:18px;z-index:1001;width:30px;height:30px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  background:color-mix(in srgb,var(--doc-bg) 82%,transparent);
+  border:1px solid var(--line);border-radius:999px;color:var(--mut);
+  backdrop-filter:blur(8px);transition:color .25s ease,border-color .25s ease,
+  background-color .35s var(--ease);}
+.theme-toggle:hover{color:var(--fg);border-color:var(--fg-2);}
+.theme-toggle svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;}
+.theme-toggle .i-sun{display:none;}
+html[data-theme="light"] .theme-toggle .i-sun{display:block;}
+html[data-theme="light"] .theme-toggle .i-moon{display:none;}
+
+/* ===========================================================
+   8b. SAVE BUTTON — left of the theme icon, only when the page has input fields
+   =========================================================== */
+.save-btn{position:fixed;top:16px;right:56px;z-index:1001;height:30px;padding:0 14px;
+  display:flex;align-items:center;gap:6px;cursor:pointer;
+  background:color-mix(in srgb,var(--doc-bg) 82%,transparent);
+  border:1px solid var(--line);border-radius:999px;color:var(--mut);
+  font-family:var(--mo);font-size:12px;font-weight:700;letter-spacing:.06em;
+  backdrop-filter:blur(8px);transition:color .25s ease,border-color .25s ease,
+  background-color .35s var(--ease);}
+.save-btn[hidden]{display:none;}
+.save-btn:hover{color:var(--fg);border-color:var(--fg-2);}
+.save-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;}
+/* notice shown only when the page has input fields AND runs inside a sandboxed preview frame
+   (e.g. the OneDrive / SharePoint file viewer), where saving files and browser storage are blocked */
+.save-blocked{position:sticky;top:0;z-index:1000;margin:0;padding:9px 120px 9px 18px;
+  background:color-mix(in srgb,var(--A) 16%,var(--doc-bg));border-bottom:1px solid var(--A);
+  color:var(--fg);font-family:var(--ko);font-size:13.5px;line-height:1.55;}
+.save-blocked[hidden]{display:none;}
+.save-blocked b{color:var(--fg);}
+
+/* ===========================================================
+   9. PRINT — always bright, no chrome
+   =========================================================== */
+@media print{
+  @page{margin:14mm;}
+  html,html[data-theme="dark"],html[data-theme="light"]{
+    --page-bg:#FFFFFF;--doc-bg:#FFFFFF;--panel:#FFFFFF;
+    --line:#C9C4BA;--line-soft:#E3DFD6;
+    --fg:#14181F;--fg-2:#39414E;--mut:#5F6874;--dim:#6E7582;
+    --A:#8F5E05;--B:#146276;--C:#174FAB;--D:#136746;
+    --wash-1:transparent;--wash-2:transparent;--dots:transparent;
+    --mark:rgba(23,79,171,.18);
+    --p1:#E39AAA;--p2:#8DBCE6;--p3:#8FCB9F;--p4:#E3B871;--p5:#B39FE0;--p6:#76C6C1;}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+  body{background:#fff;}
+  .theme-toggle,.save-btn,.save-blocked{display:none!important;}
+  section,figure.fig,.note{break-inside:avoid;}
+}
+@media (max-width:760px){
+  .doc{padding:40px 20px 72px;}
+  h1{font-size:28px;}
+  h2{font-size:25px;}
+  .board{grid-template-columns:1fr;}
+}
+/* phone: keep the header clear of the fixed top-right buttons (theme icon; Save too on pages with input fields) */
+@media screen and (max-width:760px){
+  .chrome{padding-right:48px;}
+  .save-btn:not([hidden])~.doc{padding-top:62px;}
+  .save-btn:not([hidden])~.doc .chrome{padding-right:0;}
+}
+
+/* ===========================================================
+   10. LOOKS — one data-look on <html> picks the look:
+       primer (default) / catppuccin / carbon / glass / classic.
+       classic = sections 1-9 alone (no block below), the look used before looks were added.
+       A look only sets tokens. The shape tokens in :root default to the classic values,
+       so the component rules below change nothing until a look block overrides a token.
+       Every text token keeps WCAG AA (4.5:1) on its backgrounds in dark, bright and print.
+   =========================================================== */
+:root{
+  --r:4px;--r-code:3px;--r-ctl:4px;--num-r:50%;--num-bw:1.5px;--num-bd:var(--C);--num-fill:0%;--num-c:var(--C);
+  --num-to:var(--C);--num-ink:var(--C);--num-fs:16px;--h-w:700;--h3-w:600;--body-w:300;--lede-w:300;--h2-bb:1px;
+  --h2-bt:0px;--h2-pt:0px;--h2-tc:var(--fg);--panel-bw:1px;--shadow:none;--blur:none;--note-tint:0%;--note-base:var(--panel);
+  --note-bw:1px;--note-bar:4px;--th-case:uppercase;--th-ls:.18em;--th-w:400;--th-fs:11px;--th-fg:var(--mut);--th-tint:0%;
+  --th-pt:0px;--zebra:0%;--grid:0px;--tbl-bw:0px;--tbl-r:0px;--tbl-rule:0px;--figbar-tint:0%;--spine-w:180px;
+  --spine-h:5px;--spine-r:3px;--spine-a:var(--C);--spine-b:var(--C);--kick-a:var(--B);--kick-b:var(--B);--chrome-bw:1px;--chrome-c:var(--line);
+  --code-fg:var(--B);--code-bg:var(--panel);--btn-c:var(--C);--btn-ink:#fff;--link-ul:var(--line);--toc-bt:var(--panel-bw);--toc-tc:var(--line);--toc-rule:var(--p5);
+}
+.chrome{border-bottom:var(--chrome-bw) solid var(--chrome-c);}
+.kick s{background:linear-gradient(90deg,var(--kick-a),var(--kick-b));}
+h1,h2{font-weight:var(--h-w);}
+h3{font-weight:var(--h3-w);}
+p,li{font-weight:var(--body-w);}
+.lede{font-weight:var(--lede-w);}
+.spine{width:var(--spine-w);height:var(--spine-h);border-radius:var(--spine-r);
+  background:linear-gradient(90deg,var(--spine-a),var(--spine-b));}
+.cell,.toc{border-radius:var(--r);border:var(--panel-bw) solid var(--line);box-shadow:var(--shadow);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);}
+.toc{border-top:var(--toc-bt) solid var(--toc-tc);border-bottom:var(--toc-bt) solid var(--toc-tc);}
+.toc-list{column-rule:1px dashed var(--toc-rule);}
+h2{border-bottom:var(--h2-bb) solid var(--line);border-top:var(--h2-bt) solid var(--h2-tc);padding-top:var(--h2-pt);}
+h2 .num{border:var(--num-bw) solid var(--num-bd);border-radius:var(--num-r);color:var(--num-ink);font-size:var(--num-fs);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--num-c) var(--num-fill),transparent),
+    color-mix(in srgb,var(--num-to) var(--num-fill),transparent));}
+a{border-bottom-color:var(--link-ul);}
+a:hover{border-bottom-color:var(--C);}
+code{border-radius:var(--r-code);color:var(--code-fg);background:var(--code-bg);}
+.note{--nc:var(--C);border:var(--note-bw) solid var(--line);border-left:var(--note-bar) solid var(--nc);border-radius:var(--r);
+  background:color-mix(in srgb,var(--nc) var(--note-tint),var(--note-base));box-shadow:var(--shadow);}
+.note.warn{--nc:var(--A);border-left-color:var(--A);}
+.tblwrap{border:var(--tbl-bw) solid var(--line);border-radius:var(--tbl-r);}
+table{border-top:var(--tbl-rule) solid var(--fg);border-bottom:var(--tbl-rule) solid var(--fg);}
+th{text-transform:var(--th-case);letter-spacing:var(--th-ls);font-weight:var(--th-w);font-size:var(--th-fs);color:var(--th-fg);
+  background:color-mix(in srgb,var(--fg) var(--th-tint),transparent);padding-top:var(--th-pt);border-top:var(--grid) solid var(--line);}
+th,td{border-left:var(--grid) solid var(--line);border-right:var(--grid) solid var(--line);}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--fg) var(--zebra),transparent);}
+figure.fig{border-radius:var(--r);border:var(--panel-bw) solid var(--line);box-shadow:var(--shadow);}
+.fig .bar{background:color-mix(in srgb,var(--fg) var(--figbar-tint),transparent);}
+.fig .field{border-radius:var(--r-ctl);}
+.fig .btn{border-radius:var(--r-ctl);background:var(--btn-c);color:var(--btn-ink);}
+/* primer (DEFAULT) - GitHub Primer: primer/primitives dark + light neutrals and accents (MIT). */
+html[data-look="primer"]{--page-bg:#0D1117;--doc-bg:#010409;--panel:#151B23;--line:#3D444D;--line-soft:#2F3742;--fg:#F0F6FC;--fg-2:#D1D7E0;--mut:#9198A1;--dim:#777E88;--A:#D29922;--B:#F78166;--C:#58A6FF;--D:#3FB950;--wash-1:transparent;--wash-2:transparent;--dots:transparent;--mark:rgba(56,139,253,.25);--p1:#FF7B72;--p2:#58A6FF;--p3:#3FB950;--p4:#D29922;--p5:#AB7DF8;--p6:#F778BA;--r:6px;--r-code:6px;--r-ctl:6px;--num-r:6px;--num-bw:1px;--num-bd:var(--line);--num-ink:var(--fg-2);--num-fs:14px;--h-w:600;--body-w:400;--lede-w:400;--note-base:transparent;--note-bw:0px;--th-case:none;--th-ls:0;--th-w:600;--th-fs:14px;--th-fg:var(--fg);--th-pt:8px;--zebra:3%;--grid:1px;--figbar-tint:3%;--spine-w:100%;--spine-h:1px;--spine-r:0;--spine-a:var(--line);--spine-b:var(--line);--code-fg:var(--fg);--btn-ink:#FFFFFF;--link-ul:transparent;--btn-c:#238636;}
+html[data-theme="light"][data-look="primer"]{--page-bg:#FFFFFF;--doc-bg:#F6F8FA;--panel:#F6F8FA;--line:#D1D9E0;--line-soft:rgba(209,217,224,.7);--fg:#1F2328;--fg-2:#1F2328;--mut:#59636E;--dim:#6E7781;--A:#9A6700;--B:#BC4C00;--C:#0969DA;--D:#1A7F37;--wash-1:transparent;--wash-2:transparent;--dots:transparent;--mark:rgba(9,105,218,.15);--p1:#CF222E;--p2:#0969DA;--p3:#1A7F37;--p4:#9A6700;--p5:#8250DF;--p6:#BF3989;--btn-c:#1F883D;}
+/* catppuccin - Catppuccin Mocha (dark) / Latte (bright) palette (MIT). */
+html[data-look="catppuccin"]{--page-bg:#1E1E2E;--doc-bg:#11111B;--panel:#181825;--line:#45475A;--line-soft:#313244;--fg:#CDD6F4;--fg-2:#BAC2DE;--mut:#A6ADC8;--dim:#9399B2;--A:#F38BA8;--B:#94E2D5;--C:#CBA6F7;--D:#A6E3A1;--wash-1:rgba(203,166,247,.10);--wash-2:rgba(245,194,231,.07);--dots:rgba(205,214,244,.04);--mark:rgba(203,166,247,.30);--p1:#F38BA8;--p2:#89B4FA;--p3:#A6E3A1;--p4:#F9E2AF;--p5:#CBA6F7;--p6:#94E2D5;--r:12px;--r-code:6px;--r-ctl:8px;--num-bw:0px;--num-fill:100%;--num-fs:15px;--body-w:400;--panel-bw:0px;--note-tint:12%;--note-bw:0px;--note-bar:0px;--th-case:none;--th-ls:.02em;--th-w:700;--th-fs:12px;--th-fg:var(--C);--zebra:3%;--spine-w:160px;--spine-h:6px;--spine-r:999px;--num-to:#F5C2E7;--num-ink:#1E1E2E;--spine-b:#F5C2E7;--btn-ink:#1E1E2E;}
+html[data-theme="light"][data-look="catppuccin"]{--page-bg:#EFF1F5;--doc-bg:#DCE0E8;--panel:#E6E9EF;--line:#BCC0CC;--line-soft:#CCD0DA;--fg:#4C4F69;--fg-2:#4C4F69;--mut:#5C5F77;--dim:#686B7D;--A:#B40F30;--B:#177279;--C:#7310EE;--D:#40A02B;--wash-1:rgba(136,57,239,.07);--wash-2:rgba(234,118,203,.06);--dots:rgba(76,79,105,.05);--mark:rgba(136,57,239,.16);--p1:#EA76CB;--p2:#7287FD;--p3:#40A02B;--p4:#DF8E1D;--p5:#8839EF;--p6:#179299;--num-to:var(--C);--num-ink:#FFFFFF;--spine-b:#EA76CB;--btn-ink:#FFFFFF;}
+/* carbon - Swiss Carbon: IBM Carbon Gray 100 / White themes (Apache-2.0). */
+html[data-look="carbon"]{--page-bg:#161616;--doc-bg:#262626;--panel:#262626;--line:#393939;--line-soft:#393939;--fg:#F4F4F4;--fg-2:#E0E0E0;--mut:#C6C6C6;--dim:#8D8D8D;--A:#F1C21B;--B:#A6C8FF;--C:#78A9FF;--D:#42BE65;--wash-1:transparent;--wash-2:transparent;--dots:transparent;--mark:rgba(120,169,255,.28);--p1:#FF7EB6;--p2:#A6C8FF;--p3:#6FDC8C;--p4:#F1C21B;--p5:#D4BBFF;--p6:#3DDBD9;--r:0;--r-code:0;--r-ctl:0;--num-r:0;--num-bw:0px;--num-fill:100%;--h-w:600;--body-w:400;--h2-bb:0px;--panel-bw:0px;--note-bw:0px;--note-bar:3px;--th-case:none;--th-ls:0;--th-w:600;--th-fs:14px;--th-fg:var(--fg);--th-pt:12px;--figbar-tint:6%;--spine-w:64px;--spine-h:8px;--spine-r:0;--kick-a:var(--C);--kick-b:var(--C);--code-fg:var(--fg);--btn-c:#0F62FE;--btn-ink:#FFFFFF;--link-ul:transparent;--num-ink:#161616;--th-tint:12%;}
+html[data-theme="light"][data-look="carbon"]{--page-bg:#FFFFFF;--doc-bg:#F4F4F4;--panel:#F4F4F4;--line:#E0E0E0;--line-soft:#E0E0E0;--fg:#161616;--fg-2:#262626;--mut:#525252;--dim:#6F6F6F;--A:#8E6A00;--B:#0043CE;--C:#0F62FE;--D:#198038;--wash-1:transparent;--wash-2:transparent;--dots:transparent;--mark:rgba(15,98,254,.14);--p1:#FF7EB6;--p2:#78A9FF;--p3:#42BE65;--p4:#F1C21B;--p5:#A56EFF;--p6:#08BDBA;--num-ink:#FFFFFF;--th-tint:9%;}
+/* glass - Glass Gradient: deep navy, frosted panels, gradient badges. */
+html[data-look="glass"]{--page-bg:#080C14;--doc-bg:#0E1420;--panel:rgba(255,255,255,.045);--line:rgba(255,255,255,.12);--line-soft:rgba(255,255,255,.07);--fg:#EAF0F8;--fg-2:#C3CEE0;--mut:#8F9DB6;--dim:#6F7C94;--A:#E8B04B;--B:#8B7BFF;--C:#4CC2FF;--D:#39D0A5;--wash-1:rgba(76,194,255,.13);--wash-2:rgba(139,123,255,.12);--dots:transparent;--mark:rgba(76,194,255,.28);--p1:#F4B6C2;--p2:#B5D8F7;--p3:#BDE6C8;--p4:#F7D9A8;--p5:#D3C4F2;--p6:#A8E3E0;--r:18px;--r-code:8px;--r-ctl:10px;--num-bw:0px;--num-fill:100%;--num-to:var(--B);--num-fs:15px;--h-w:800;--h3-w:700;--body-w:400;--blur:blur(6px);--note-bar:3px;--th-ls:.14em;--tbl-bw:1px;--tbl-r:14px;--th-pt:12px;--figbar-tint:3%;--spine-b:var(--B);--kick-a:var(--C);--code-fg:var(--C);--num-ink:#04101E;--btn-ink:#04101E;--shadow:0 18px 50px rgba(0,0,0,.45);}
+html[data-theme="light"][data-look="glass"]{--page-bg:#F5F7FB;--doc-bg:#EEF2F9;--panel:rgba(10,20,40,.04);--line:rgba(10,25,50,.14);--line-soft:rgba(10,25,50,.08);--fg:#0F1725;--fg-2:#2C3A52;--mut:#596882;--dim:#647187;--A:#8D620A;--B:#5B4BE0;--C:#0A67C2;--D:#0F8F6D;--wash-1:rgba(10,103,194,.08);--wash-2:rgba(91,75,224,.07);--dots:transparent;--mark:rgba(10,103,194,.16);--p1:#E39AAA;--p2:#8DBCE6;--p3:#8FCB9F;--p4:#E3B871;--p5:#B39FE0;--p6:#76C6C1;--num-ink:#FFFFFF;--btn-ink:#FFFFFF;--shadow:0 14px 40px rgba(20,40,80,.12);}
+/* print: every look prints on white with its bright tokens, no shadow or blur */
+@media print{
+  html[data-theme][data-look="primer"]{--page-bg:#FFFFFF;--doc-bg:#F6F8FA;--panel:#F6F8FA;--line:#D1D9E0;--line-soft:rgba(209,217,224,.7);--fg:#1F2328;--fg-2:#1F2328;--mut:#59636E;--dim:#6E7781;--A:#9A6700;--B:#BC4C00;--C:#0969DA;--D:#1A7F37;--wash-1:transparent;--wash-2:transparent;--dots:transparent;--mark:rgba(9,105,218,.15);--p1:#CF222E;--p2:#0969DA;--p3:#1A7F37;--p4:#9A6700;--p5:#8250DF;--p6:#BF3989;--btn-c:#1F883D;--shadow:none;--blur:none;}
+  html[data-theme][data-look="catppuccin"]{--page-bg:#FFFFFF;--doc-bg:#DCE0E8;--panel:#E6E9EF;--line:#BCC0CC;--line-soft:#CCD0DA;--fg:#4C4F69;--fg-2:#4C4F69;--mut:#5C5F77;--dim:#686B7D;--A:#B40F30;--B:#177279;--C:#7310EE;--D:#40A02B;--wash-1:transparent;--wash-2:transparent;--dots:transparent;--mark:rgba(136,57,239,.16);--p1:#EA76CB;--p2:#7287FD;--p3:#40A02B;--p4:#DF8E1D;--p5:#8839EF;--p6:#179299;--num-to:var(--C);--num-ink:#FFFFFF;--spine-b:#EA76CB;--btn-ink:#FFFFFF;--shadow:none;--blur:none;}
+  html[data-theme][data-look="carbon"]{--page-bg:#FFFFFF;--doc-bg:#F4F4F4;--panel:#F4F4F4;--line:#E0E0E0;--line-soft:#E0E0E0;--fg:#161616;--fg-2:#262626;--mut:#525252;--dim:#6F6F6F;--A:#8E6A00;--B:#0043CE;--C:#0F62FE;--D:#198038;--wash-1:transparent;--wash-2:transparent;--dots:transparent;--mark:rgba(15,98,254,.14);--p1:#FF7EB6;--p2:#78A9FF;--p3:#42BE65;--p4:#F1C21B;--p5:#A56EFF;--p6:#08BDBA;--num-ink:#FFFFFF;--th-tint:9%;--shadow:none;--blur:none;}
+  html[data-theme][data-look="glass"]{--page-bg:#FFFFFF;--doc-bg:#EEF2F9;--panel:rgba(10,20,40,.04);--line:rgba(10,25,50,.14);--line-soft:rgba(10,25,50,.08);--fg:#0F1725;--fg-2:#2C3A52;--mut:#596882;--dim:#647187;--A:#8D620A;--B:#5B4BE0;--C:#0A67C2;--D:#0F8F6D;--wash-1:transparent;--wash-2:transparent;--dots:transparent;--mark:rgba(10,103,194,.16);--p1:#E39AAA;--p2:#8DBCE6;--p3:#8FCB9F;--p4:#E3B871;--p5:#B39FE0;--p6:#76C6C1;--num-ink:#FFFFFF;--btn-ink:#FFFFFF;--shadow:none;--blur:none;}
+}
+html.theme-init,html.theme-init *,html.theme-init *::before,html.theme-init *::after{transition:none!important;}
+</style>
+</head>
+<body>
+
+<!-- top-right Save button (left of the theme icon) — stays hidden unless the page has input fields;
+     label set by the script from <html lang> (ko → Save, otherwise Save). See SKILL.md → "Save button". -->
+<button class="save-btn" id="singleHtmlSave" type="button" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg>
+  <span class="lbl">Save</span>
+</button>
+
+<!-- preview-frame notice — stays hidden unless the page has input fields and is shown inside a sandboxed
+     preview frame (OneDrive / SharePoint viewer) where Save cannot write a file. See SKILL.md → "Save button". -->
+<div class="save-blocked" id="singleHtmlSaveBlocked" role="status" hidden></div>
+
+<!-- top-right dark / bright mode toggle — click only, no keyboard shortcut -->
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark / bright mode" title="Dark / Bright">
+  <svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/>
+    <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>
+</button>
+
+<div class="doc">
+<div class="chrome"><b>SUNYI SKILLS</b><i>SKILL STANDARD GUIDE V2</i></div>
+<div class="kick"><s></s>Personal skill standard V2</div>
+<h1>Personal skill standard <u>application guide</u></h1>
+<div class="en">Portable Skill Standard Guide</div>
+<p class="lede">Apply consistent review criteria when moving skills between environments, while preserving user settings and work records.</p><div class="spine"></div>
+<nav class="toc" id="toc" aria-label="Contents"><div class="label">Contents</div><ol class="toc-list"><li><a href="#sec1"><span class="n">1.</span>Rule index</a></li>
+<li><a href="#sec2"><span class="n">2.</span>Release review sequence</a></li>
+<li><a href="#sec3"><span class="n">3.</span>Standards and versions</a></li>
+<li><a href="#sec4"><span class="n">4.</span>Records and distribution</a></li>
+<li><a href="#sec5"><span class="n">5.</span>Review and authorisation</a></li>
+<li><a href="#sec6"><span class="n">6.</span>Style and storage</a></li></ol></nav>
+<section id="sec1"><h2><span class="num">1</span>Rule index</h2>
+<p>Select a rule number to read its explanation. Each rule states the requirement, followed by its rationale and application.</p>
+<div class="tblwrap"><table><tr><th>Group</th><th>Rules</th></tr><tr><td><b>Standards and versions</b></td><td><a href="#s0">S0 Independence</a>, <a href="#s1">S1 Name</a>, <a href="#s2">S2 Invocation conditions</a>, <a href="#s3">S3 Version</a>, <a href="#s4">S4 Reserved</a>, <a href="#s5">S5 Change history</a></td></tr><tr><td><b>Records and distribution</b></td><td><a href="#s6">S6 Output stamp</a>, <a href="#s7">S7 Run records</a>, <a href="#s8">S8 Size</a>, <a href="#s9">S9 File hygiene</a>, <a href="#s10">S10 Save verification</a>, <a href="#s11">S11 Reference integrity</a>, <a href="#s12">S12 Path naming</a></td></tr><tr><td><b>Review and authorisation</b></td><td><a href="#s13">S13 Review evidence</a>, <a href="#s14">S14 Dependencies</a>, <a href="#s15">S15 Source freshness</a>, <a href="#s16">S16 Version monotonicity</a>, <a href="#s17">S17 Authorisation</a></td></tr><tr><td><b>Style and storage</b></td><td><a href="#s18">S18 Style review</a>, <a href="#s19">S19 Separate output</a>, <a href="#s20">S20 External configuration</a>, <a href="#s21">S21 Documentation</a></td></tr></table></div><p class="toc-back"><a href="#toc">↑ Back to contents</a></p></section>
+<section id="sec2"><h2><span class="num">2</span>Release review sequence</h2>
+<p>Review a new release in this order. Prefix commands with <code>python3 scripts/check.py</code>.</p>
+<div class="tblwrap"><table><tr><th>Step</th><th>Task</th><th>Command</th></tr>
+<tr><td>1</td><td>Run structural checks excluding S13.</td><td><code>check TARGET --pre</code></td></tr>
+<tr><td>2</td><td>Review meaning and test behaviour with actual inputs.</td><td>None (manual review)</td></tr>
+<tr><td>3</td><td>Calculate the final hash and write evidence to <code>skill-review.json</code>.</td><td><code>hash TARGET --details</code></td></tr>
+<tr><td>4</td><td>Run final checks including S13.</td><td><code>check TARGET</code></td></tr>
+<tr><td>5</td><td>Save and compare against the source again.</td><td><code>verify SOURCE DEST</code></td></tr>
+</table></div>
+<div class="note"><div class="label">When a previous release exists</div><p>Supply <code>--previous PRIOR</code> for both checks, in steps 1 and 4, and for the hash binding draft in step 3. Checks display computed added, removed and changed rule identifiers, ## section names and support-file names for direct review, including skills without S-numbered rules. Version Log is excluded from section comparison. Changed front-matter field names are shown without values, while metadata.version is ignored; introductory changes remain visible. No changes means the remaining compared content is unchanged, excluding the generated review record. Without a previous V2 release, the checker says that changed rules could not be determined; it does not claim a verified comparison.</p></div>
+<div class="note warn"><div class="label">Limits of automated checks</div><p>Automated checks alone cannot establish semantic compliance, authorisation or successful deployment.</p></div><p class="toc-back"><a href="#toc">↑ Back to contents</a></p></section>
+<section id="sec3"><h2><span class="num">3</span>Standards and versions</h2><p>Requirements for an independent standard and consistent versioning.</p>
+<h3 id="s0">S0 Independence</h3>
+<p>The standard must be able to check itself even when all other skills are absent.</p>
+<ul><li><b>Rationale</b>: Moving two mutually dependent skills separately can stop both from working.</li><li><b>Application</b>: Keep the standard's <code>depends</code> empty. Run <code>self-test</code> using the Python standard library.</li></ul>
+<h3 id="s1">S1 Name</h3>
+<p>Match the folder name to <code>name</code>. Use the <code>sunyi-</code> prefix and lowercase ASCII letters, digits and single internal hyphens, up to 64 characters.</p>
+<ul><li><b>Rationale</b>: Some storage systems treat names differing only in case as identical.</li><li><b>Application</b>: When renaming, find callers and incoming links too. Use an intermediate name when needed.</li></ul>
+<h3 id="s2">S2 Invocation conditions</h3>
+<p>Describe the function, invocation examples and excluded tasks in <code>description</code>. The limit is 1,024 UTF-16 units.</p>
+<ul><li><b>Rationale</b>: A long description may be omitted from a skill list; an ambiguous one may trigger the wrong task.</li><li><b>Application</b>: Test Korean and English invocations and excluded requests. Follow the recommended format in SKILL.md.</li></ul>
+<h3 id="s3">S3 Version</h3>
+<p>Read the current version only from <code>metadata.version</code> in SKILL.md. Bump it once per release.</p>
+<ul><li><b>Rationale</b>: An old version hardcoded into an output can disagree with the rules and make work hard to reproduce.</li><li><b>Application</b>: Use Major for changes to structure, scope or output contracts; Minor for new rules or features; Patch for corrections or tighter existing rules.</li></ul>
+<h3 id="s4">S4 Reserved</h3><p>Retired identifier, retained to keep current V2 identifiers stable. Version policy is in S3.</p>
+<h3 id="s5">S5 Change history</h3>
+<p>Put the version, date, requester role, reason and result at the top of Version Log.</p>
+<ul><li><b>Rationale</b>: A title without a reason does not explain which behaviour needs to be restored.</li><li><b>Application</b>: Keep the latest two entries in the main file. Move older entries to <code>references/CHANGES.md</code>, preserving their order and content.</li></ul>
+<p class="toc-back"><a href="#toc">↑ Back to contents</a></p></section>
+<section id="sec4"><h2><span class="num">4</span>Records and distribution</h2><p>Rules for keeping a clear record of what was created and saved.</p>
+<h3 id="s6">S6 Output stamp</h3>
+<p>Show the skill name, version and creation time at the end of generated documents.</p>
+<ul><li><b>Rationale</b>: Dates alone cannot distinguish files generated several times on the same day.</li><li><b>Application</b>: Use the configured time zone and <code>YYYY-MM-DD hh:mm</code>. For files that cannot contain text, record the stamp in <code>run.md</code>.</li></ul>
+<h3 id="s7">S7 Run records</h3>
+<p>Every governed task opens a new run with run-start, complete original/editable snapshots, and external run.json plus run.md; audits and failures are recorded too.</p>
+<ul><li><b>Rationale</b>: A task paused for approval can otherwise be mistaken for completed work.</li><li><b>Application</b>: Record each meaningful phase, inputs, versions, actions, checks, blockers and actual style decision. Use run-note and --run-id on checks/tests. run-finish must verify saved bytes, approved original/current review archives and completed journals. Missing administration blocks completion; if persistence is unavailable, include the record in chat and report incomplete preservation.</li></ul>
+<h3 id="s8">S8 Size</h3>
+<p>Keep common instructions concise. Split supporting files only when needed.</p>
+<ul><li><b>Rationale</b>: A package that works in one environment may exceed another environment's limits.</li><li><b>Application</b>: The default recommendation is fewer than 500 lines and approximately 5,000 tokens. Check the selected profile's limits separately before release. Auto conservatively applies the cowork budget and warns; select a profile explicitly for another host. These historical budgets do not verify current platform limits.</li></ul>
+<h3 id="s9">S9 File hygiene</h3>
+<p>Do not distribute empty files, backups, conflict copies, personal names or local paths.</p>
+<ul><li><b>Rationale</b>: A conflict copy may be the only file containing the latest changes.</li><li><b>Application</b>: Compare differences before recovery. S9 rejects recognised conflict-copy formats such as (conflicted copy), including named/date variants, rather than the word conflict alone. Package only release files and exclude operating-system caches. Review warnings for email and credential candidates; the scanner prints only file names, not candidate values, and cannot detect every secret.</li></ul>
+<h3 id="s10">S10 Save verification</h3>
+<p>Compare the complete file list and contents before and after saving.</p>
+<ul><li><b>Rationale</b>: A success message may appear even when edits remain only in the working copy.</li><li><b>Application</b>: The <code>verify</code> command compares all relative paths and bytes, including review evidence. It does not load configuration, so damaged settings cannot block save verification. Do not report a completed save when files differ.</li></ul>
+<h3 id="s11">S11 Reference integrity</h3>
+<p>Link supporting files from SKILL.md with relative paths.</p>
+<ul><li><b>Rationale</b>: A broken path can silently skip part of a workflow.</li><li><b>Application</b>: Check both directions: referenced files must exist, and supporting files must be linked from SKILL.md. Local Markdown and HTML paths and anchors are checked. Markdown code spans, fenced/indented code blocks and HTML comments are ignored. Single-quoted titles and balanced destination parentheses are parsed. Linked-image and full/collapsed/shortcut reference-link or image destinations are checked; unused definitions and undefined reference-like text remain non-links. Reference labels are normalised for case and whitespace. In addition, HTML #top and named anchors are recognised. Links containing unresolved {{...}} placeholders warn in every document, while actual missing paths or locations still fail. Root LICENSE is allowed when linked from SKILL.md.</li></ul>
+<h3 id="s12">S12 Path naming</h3>
+<p>Package names use only lowercase ASCII letters, digits, <code>.</code>, <code>_</code> and <code>-</code>.</p>
+<ul><li><b>Rationale</b>: On a case-sensitive system, a small spelling difference can prevent loading.</li><li><b>Application</b>: <code>SKILL.md</code>, <code>README.md</code>, <code>CHANGES.md</code> and root <code>LICENSE</code> are exceptions. External output folder names may contain spaces.</li></ul>
+<p class="toc-back"><a href="#toc">↑ Back to contents</a></p></section>
+<section id="sec5"><h2><span class="num">5</span>Review and authorisation</h2><p>Checks and authorisation before releasing a new version.</p>
+<h3 id="s13">S13 Review evidence</h3>
+<p>Complete structural checks, semantic and behavioural review, evidence recording, and final checks in order.</p>
+<ul><li><b>Rationale</b>: Descriptions and dates alone can miss a change that removes an entire required section.</li><li><b>Application</b>: After final document edits, run <code>hash TARGET --details --previous PRIOR</code> for a binding draft. Review and record actual observations. The checker requires all standard rules and sections, file/rule hash snapshots, exact rule-change lists and verified previous-release provenance when supplied. Review time must follow the prior review, with at most five minutes of forward clock skew. A <code>pending</code> or stale record cannot pass. Mutable JSON does not authenticate the reviewer or prevent deliberate fabrication. A rule’s meaning can be reversed while consistency checks still pass if bindings are refreshed; REVIEW notices identify changed rules for direct semantic review. PASS is explicitly labelled structural/evidence consistency only.</li></ul>
+<h3 id="s14">S14 Dependencies</h3>
+<p>List required skills in <code>depends</code>, separated by commas. Use an empty string when none are required.</p>
+<ul><li><b>Rationale</b>: Hidden dependencies often become apparent only after moving to another environment.</li><li><b>Application</b>: Check dependency folder and declared <code>name</code> identity, <code>depends</code> declarations, missing dependencies and cycles. Exclude informational mentions and optional style tools from required dependencies.</li></ul>
+<h3 id="s15">S15 Source freshness</h3>
+<p>Compare the complete source when starting edits and immediately before saving.</p>
+<ul><li><b>Rationale</b>: Working with a partially synchronised source can overwrite newer content.</li><li><b>Application</b>: Pause when copies differ. Reconcile differences and then create a fresh copy.</li></ul>
+<h3 id="s16">S16 Version monotonicity</h3><p>A changed release must exceed its predecessor and never lower the highest known version. Compare known releases, archives, stamps and conflict copies; exclude other tools’ versions. Diagnostics use S16.</p>
+<h3 id="s17">S17 Authorisation</h3>
+<p>Identify write targets and outstanding decisions together at the start. Group final changes where possible.</p>
+<ul><li><b>Rationale</b>: Late decisions about recipients or overwrites can interrupt the work.</li><li><b>Application</b>: Respect existing authorisation. Ask only for additional approval that is required, and do not bypass host permission prompts.</li></ul>
+<p class="toc-back"><a href="#toc">↑ Back to contents</a></p></section>
+<section id="sec6"><h2><span class="num">6</span>Style and storage</h2><p>Review human-facing prose and keep user settings and results outside the skill.</p>
+<h3 id="s18">S18 Style review</h3>
+<p>The author reviews new and changed prose in human-facing documents once.</p>
+<ul><li><b>Rationale</b>: Repeated rewriting can inadvertently alter numbers and proper names.</li><li><b>Application</b>: If <code>style_skill</code> is unset, review directly and explain the skipped tool in <code>run.md</code>. Preserve quotations, code, numbers and records.</li></ul>
+<h3 id="s19">S19 Separate output</h3>
+<p>Declare <code>metadata.output</code> as a dedicated direct child of the resolved storage root, named after the skill; this standard retains Quick Skill Standard-v2.</p>
+<ul><li><b>Rationale</b>: Replacing a skill can otherwise erase user results or distribute them to someone else.</li><li><b>Application</b>: Resolve the command-line argument first, then <code>OUTPUT_ROOT</code>, then the platform default for path resolution only. Reject the root itself, home/system roots, skills trees, unrelated folders and symlink escapes. Configuration belongs strictly inside that output folder. Isolated working copies may live under output/working as required by the workflow.</li></ul>
+<h3 id="s20">S20 External configuration</h3>
+<p>Declare <code>metadata.configuration</code> and read it before work. The default is <code>${output}/configs.json</code>.</p>
+<ul><li><b>Rationale</b>: Avoid a circular dependency in which locating configuration requires reading that same configuration first.</li><li><b>Application</b>: Without an explicit storage-root argument or OUTPUT_ROOT, read and apply an existing valid default-path configuration without modifying it. If absent, use in-memory defaults and create no file, even with init. Report the loaded path or default/skip status, effective profile and unconfirmed persistence. An explicit root declares persistence without proving host durability. Create defaults only when configuration is missing. Report damaged configuration with its file path and preserve the file. Apply readable existing configuration even when Output is read-only, with a warning that records cannot be preserved. If settings cannot be read, or <code>--volatile</code> is used, use in-memory defaults. --volatile skips existing configuration entirely. Hashing and save verification bypass configuration entirely.</li></ul>
+<h3 id="s21">S21 Documentation</h3>
+<p>Every V2 skill has one root <code>README.md</code>, written in English, covering Purpose, Architecture and Special considerations.</p>
+<ul><li><b>Rationale</b>: Execution rules alone do not make storage locations and easily missed limitations clear to a new operator.</li><li><b>Application</b>: Include usage, limitations and data boundaries. Review substantive section content and refresh evidence after edits. Write <a href="../README.md">README.md</a> in English, with no separate language edition or language switcher. A detailed guide is optional; when provided, write it in English. Use this standard’s <a href="readme-template.md">README template</a> as an authoring reference; target skills do not need a copy. At every release, review README and all existing detailed guides together and update content affected by the change. After all edits, compute the final content hash and refresh root <code>skill-review.json</code>.</li></ul>
+<p class="toc-back"><a href="#toc">↑ Back to contents</a></p></section>
+<aside class="note"><div class="label">Administrative completion and background work</div><p>Use canonical runs/, working/ and reviews/ for each governed task. run-finish is required after the authorised save; check/verify alone do not close a task. run-status --require-complete can serve as a read-only host gate. Supported background jobs may handle independent bookkeeping, but record their handles, keep one writer per run, join results and verify artifacts before reporting completion. Unsupported hosts execute sequentially. No post-turn execution is promised and no global hooks are installed. See the <a href="https://learn.chatgpt.com/docs/hooks">official Codex hooks guide</a> for optional trusted-host integration.</p></aside>
+<div class="foot"><span>SUNYI SKILLS</span><span class="sep">/</span><a href="../SKILL.md">sunyi-skill-standard-v2</a><span class="sep">/</span><span>Personal skill standard application guide</span></div>
+<div class="ver">sunyi-skill-standard-v2 v2.1.1 - 2027-01-02 01:50 · HTML design: sunyi-single-html v1.4.4</div></div>
+
+<script>
+/* Dark / Bright mode — top-right toggle, remembered. Click only: no keyboard shortcut, because a
+   page-wide key listener also fires while the reader types in an input field. */
+(function theme(){
+  const root=document.documentElement, btn=document.getElementById('themeToggle');
+  const KEY='doc-theme';
+  let saved=null; try{saved=localStorage.getItem(KEY);}catch(e){}
+  if(!saved) saved='dark'; /* always dark on first load — never defer to system/browser preference */
+  root.setAttribute('data-theme',saved);
+  const set=t=>{root.setAttribute('data-theme',t);try{localStorage.setItem(KEY,t);}catch(e){}};
+  const flip=()=>set(root.getAttribute('data-theme')==='dark'?'light':'dark');
+  btn.addEventListener('click',flip);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('theme-init')));
+})();
+
+/* Save button — shown only while the page has input fields (fields added later included). Saving writes
+   a COPY of the page with the current input values baked in; the open page is never changed.
+   Hooks for a calling skill (define them in a later <script>):
+     window.singleHtmlSaveOptions = {filename:'x.html', label:'…', blockedExtra:'…'} — optional overrides
+        (blockedExtra: HTML appended to the preview-frame notice, e.g. a copy-to-clipboard way out)
+     window.beforeSingleHtmlSave = function(copy, info){ … }            — copy: detached Document,
+        info: {filename, source}; edit copy, set info.filename, return false (or Promise<false>) to cancel.
+   A cancelable 'singlehtml:beforesave' event (detail = {copy, info}) is also dispatched on document.
+   Never written into the copy: password and file inputs, and any field inside figure.fig or
+   [data-save-exclude] (screenshot / UI-mockup reproductions). */
+(function save(){
+  const btn=document.getElementById('singleHtmlSave'); if(!btn) return;
+  const FIELDS='input,textarea,select,[contenteditable]';
+  const EXCLUDE='figure.fig,[data-save-exclude]';
+  const NEVER=new Set(['password','file']);
+  const NOVALUE=new Set(['button','submit','reset','image','hidden']);
+  const opts=()=>window.singleHtmlSaveOptions||{};
+  const lang=(document.documentElement.lang||'').toLowerCase();
+  const label=()=>opts().label||(lang.startsWith('ko')?'Save':'Save');
+  const lbl=btn.querySelector('.lbl');
+  const ko=lang.startsWith('ko');
+  /* A sandboxed preview frame (OneDrive / SharePoint viewer: blob: page in an iframe without allow-same-origin)
+     has an opaque origin: the save dialog throws SecurityError, downloads are usually blocked and storage is off.
+     A local file:// page also has origin 'null' but is top-level, so it is not treated as blocked. */
+  const blocked=(()=>{try{return window.self!==window.top&&self.origin==='null';}catch(e){return true;}})();
+  const box=document.getElementById('singleHtmlSaveBlocked');
+  const extra=()=>opts().blockedExtra?' '+opts().blockedExtra:'';
+  const blockedMsg=()=>(ko
+    ?'<b>Saving does not work in this preview.</b> Download the file, open it in your browser, then fill it in and save. Anything typed here is lost when the preview closes.'
+    :'<b>Saving does not work in this preview.</b> Download the file, open it in your browser, then fill it in and save. Anything typed here is lost when the preview closes.')+extra();
+  const clickMsg=()=>(ko
+    ?'<b>This preview may have blocked the save.</b> If the file is not in your Downloads folder, download this file, open it in your browser and save again.'
+    :'<b>This preview may have blocked the save.</b> If the file is not in your Downloads folder, download this file, open it in your browser and save again.')+extra();
+  let flashing=false;
+  const typeOf=el=>(el.getAttribute('type')||'text').toLowerCase();
+  const isEditable=el=>el.hasAttribute('contenteditable')&&el.getAttribute('contenteditable')!=='false';
+  const excluded=el=>!!el.closest(EXCLUDE);
+  /* a contenteditable inside a mockup keeps the markup it had when first seen */
+  const mockupHtml=new WeakMap();
+  const counts=el=>{
+    if(excluded(el)) return false;
+    const tag=el.tagName;
+    if(tag==='INPUT'){const t=typeOf(el);return !NEVER.has(t)&&!NOVALUE.has(t);}
+    if(tag==='TEXTAREA'||tag==='SELECT') return true;
+    return isEditable(el);
+  };
+  const scan=()=>{
+    let any=false;
+    document.querySelectorAll(FIELDS).forEach(el=>{
+      if(isEditable(el)&&excluded(el)&&!mockupHtml.has(el)) mockupHtml.set(el,el.innerHTML);
+      if(!any&&counts(el)) any=true;
+    });
+    btn.hidden=!any; if(!flashing) lbl.textContent=label(); btn.title=label();
+    if(box){const show=any&&blocked; if(show&&!box.innerHTML) box.innerHTML=blockedMsg(); box.hidden=!show;}
+  };
+  let queued=false;
+  const queue=()=>{if(queued) return; queued=true; setTimeout(()=>{queued=false;scan();},50);};
+  new MutationObserver(queue).observe(document.documentElement,
+    {childList:true,subtree:true,attributes:true,attributeFilter:['contenteditable','type']});
+  scan();
+
+  const fileName=()=>{
+    let n=opts().filename;
+    if(!n){try{n=decodeURIComponent(location.pathname.split('/').pop()||'');}catch(e){n='';}}
+    if(!n) n=(document.title||'document').trim().replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,'-')||'document';
+    return /\.html?$/i.test(n)?n:n+'.html';
+  };
+  const buildCopy=()=>{
+    const copy=document.implementation.createHTMLDocument('');
+    copy.replaceChild(copy.importNode(document.documentElement,true),copy.documentElement);
+    const src=document.querySelectorAll(FIELDS), dst=copy.querySelectorAll(FIELDS);
+    src.forEach((el,i)=>{
+      const c=dst[i]; if(!c) return;
+      const tag=el.tagName;
+      if(excluded(el)){                         /* mockup: keep the authored markup, never typed values */
+        if(isEditable(el)&&mockupHtml.has(el)) c.innerHTML=mockupHtml.get(el);
+        if(tag==='INPUT'&&NEVER.has(typeOf(el))) c.removeAttribute('value');
+        return;
+      }
+      if(tag==='INPUT'){
+        const t=typeOf(el);
+        if(NEVER.has(t)){c.removeAttribute('value');return;}
+        if(t==='checkbox'||t==='radio'){el.checked?c.setAttribute('checked',''):c.removeAttribute('checked');return;}
+        if(!NOVALUE.has(t)) c.setAttribute('value',el.value);
+      }else if(tag==='TEXTAREA'){
+        c.textContent=el.value;
+      }else if(tag==='SELECT'){
+        Array.from(el.options).forEach((o,k)=>{const co=c.options[k]; if(!co) return;
+          o.selected?co.setAttribute('selected',''):co.removeAttribute('selected');});
+      } /* contenteditable: its current text is already in the cloned markup */
+    });
+    const cb=copy.getElementById('singleHtmlSave'); if(cb) cb.setAttribute('hidden','');
+    return copy;
+  };
+  /* the confirmation must survive the MutationObserver re-scan that the download link triggers */
+  const flash=t=>{flashing=true; lbl.textContent=t; setTimeout(()=>{flashing=false; lbl.textContent=label();},1600);};
+  const showBlocked=()=>{if(!box) return; box.innerHTML=clickMsg(); box.hidden=false;
+    box.scrollIntoView({block:'nearest'}); flash(ko?'Not saved':'Not saved');};
+  btn.addEventListener('click',async()=>{
+    const copy=buildCopy(), info={filename:fileName(),source:document};
+    const ev=new CustomEvent('singlehtml:beforesave',{cancelable:true,detail:{copy,info}});
+    if(!document.dispatchEvent(ev)) return;
+    if(typeof window.beforeSingleHtmlSave==='function'){
+      let r; try{r=await window.beforeSingleHtmlSave(copy,info);}catch(e){console.error(e);return;}
+      if(r===false) return;
+    }
+    const name=/\.html?$/i.test(info.filename||'')?info.filename:(info.filename||fileName())+'.html';
+    const html='<!DOCTYPE html>\n'+copy.documentElement.outerHTML;
+    const blob=new Blob([html],{type:'text/html'});
+    let pickerBlocked=false;
+    if(window.showSaveFilePicker&&!blocked){
+      try{
+        const h=await window.showSaveFilePicker({suggestedName:name,
+          types:[{description:'HTML',accept:{'text/html':['.html','.htm']}}]});
+        const w=await h.createWritable(); await w.write(blob); await w.close();
+        flash(ko?'Saved':'Saved'); return;
+      }catch(e){ if(e&&e.name==='AbortError') return; /* user closed the dialog */
+        if(e&&e.name==='SecurityError') pickerBlocked=true; }
+    }
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    /* in a sandboxed frame the download is usually blocked without any error, so never claim success there */
+    if(blocked||pickerBlocked){showBlocked(); return;}
+    flash(ko?'Saved':'Saved');
+  });
+})();
+</script>
+</body>
+</html>
+
