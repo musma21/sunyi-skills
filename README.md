@@ -1,6 +1,6 @@
 # sunyi-skills
 
-The private repository for Andrew's personal agent skills. Each skill is a folder in the repository root. Built from the [sunyi-repo](https://github.com/musma21/sunyi-repo) skeleton 1.0.0. Version 1.0.0.
+The public repository for Andrew's personal agent skills. Each skill is a folder in the repository root. Built from the `sunyi-repo` skeleton 1.0.0. Version 1.0.1.
 
 [Purpose](#purpose) · [Impact](#impact) · [Repository at a glance](#repository-at-a-glance) · [Contents](#contents) · [Quick start](#quick-start) · [Special considerations](#special-considerations) · [Security](#security) · [Version log](#version-log) · [License](#-license)
 
@@ -81,12 +81,13 @@ git push
 
 ## Security
 
-Keep this repository private. Skills can contain names, addresses and internal paths. Check `git diff --cached` for credentials before each commit; deleting a secret later does not remove it from history.
+This repository is public: anyone can read every pushed file and its history. Before each push, check `git diff --cached` for credentials, customer and colleague names, email addresses, and internal links or paths. Deleting a file later does not remove it from history.
 
 ## Version log
 
 | Version | Date | Change |
 |---|---|---|
+| 1.0.1 | 2027-01-02 | Updated the introduction and security guidance for public visibility. |
 | 1.0.0 | 2027-01-02 | Repository created from `sunyi-repo` 1.0.0. |
 
 ---
@@ -95,4 +96,4 @@ Keep this repository private. Skills can contain names, addresses and internal p
 
 No license has been chosen.
 
-<!-- sunyi-skills v1.0.0 - 2027-01-02 03:38 -->
+<!-- sunyi-skills v1.0.1 - 2027-01-02 03:40 -->
