@@ -1,0 +1,316 @@
+# Merged .gitignore
+# Built 2027-01-01 from 18 .gitignore files in 17 repositories.
+# Order matters: the last matching rule wins. Keep sections 10 and 11 last.
+# Comments must be on their own line. Git reads "*.log  # note" as one pattern.
+# Review section 8 before use. Its rules can hide real source files.
+
+# =========================================================
+# 1. Python
+# =========================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+__pypackages__/
+
+# Virtual environments
+.venv
+venv/
+env/
+ENV/
+virtualenv/
+env.bak/
+venv.bak/
+
+# Packaging
+develop-eggs/
+eggs/
+.eggs/
+*.egg
+*.egg-info/
+sdist/
+wheels/
+share/python-wheels/
+.installed.cfg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+.pybuilder/
+.pdm.toml
+.pdm-python
+.pdm-build/
+
+# Tests and coverage
+.pytest_cache/
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+*.py,cover
+cover/
+nosetests.xml
+.hypothesis/
+
+# Type checkers and linters
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+.pyre/
+.pytype/
+cython_debug/
+
+# Notebooks and frameworks
+.ipynb_checkpoints
+profile_default/
+ipython_config.py
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+instance/
+.webassets-cache
+.scrapy
+celerybeat-schedule
+celerybeat.pid
+*.sage.py
+*.mo
+*.pot
+docs/_build/
+/site
+
+# =========================================================
+# 2. Node, JavaScript and TypeScript
+# =========================================================
+node_modules
+.next/
+out/
+coverage
+dist-ssr
+*-dist
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.pnp
+.pnp.*
+
+# =========================================================
+# 3. .NET, Visual Studio and C++
+# =========================================================
+[Dd]ebug
+[Dd]ebugPublic/
+[Rr]elease
+[Rr]eleases/
+Debug_Ansi
+Debug_Build
+Release_Ansi
+Release_Build
+x64
+x86/
+[Ww][Ii][Nn]32
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Oo]bj
+artifacts/
+project.lock.json
+project.fragment.lock.json
+ScaffoldingReadMe.txt
+*.nupkg
+*.snupkg
+CodeCoverage/
+*.binlog
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.VisualState.xml
+TestResult.xml
+nunit-*.xml
+.vs/
+*.suo
+*.user
+*.ntvs*
+*.ncb
+*.sdf
+*.opensdf
+*.opendb
+*.ipch
+*.VC.db
+*.VC.db-shm
+*.VC.db-wal
+*.psess
+*.vsp
+*.diagsession
+*.aps
+*.exp
+*.obj
+*.opt
+*.pdb
+*.plg
+
+# Delphi and C++Builder
+*.~*
+*.dcu
+*.ddp
+*.pdp
+*.tds
+__history
+
+# =========================================================
+# 4. Ruby and Jekyll
+# =========================================================
+.jekyll-cache/
+.jekyll-metadata
+
+# =========================================================
+# 5. Build output and caches
+# =========================================================
+build
+dist
+target/
+.cache
+.export-cache/
+cache-diagrams/
+
+# Yarn: must stay after the releases/ rule in section 3
+**/.yarn/*
+!**/.yarn/patches
+!**/.yarn/plugins
+!**/.yarn/releases
+!**/.yarn/versions
+
+# =========================================================
+# 6. Editors
+# =========================================================
+.idea
+**/.vscode/*
+!**/.vscode/extensions.json
+.history/
+.spyderproject
+.spyproject
+.ropeproject
+.netrwhist
+Session.vim
+*.sw?
+
+# =========================================================
+# 7. Logs, temporary files and backups
+# =========================================================
+*.log
+[Ll]og/
+[Ll]ogs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+lerna-debug.log*
+pids
+*.tmp
+*.tmp.svg
+*.tmp.png
+*.dtmp
+*.bak
+*.backup
+*.autosave
+*.drawio.bkp
+*.local
+*~
+~$*
+
+# =========================================================
+# 8. REVIEW BEFORE USE: rules that can hide real files
+# =========================================================
+# Folder names that often hold source code
+[Bb]in
+lib/
+lib64/
+packages
+parts/
+var/
+vendor/
+downloads/
+exports/
+output/
+# Matches any file or folder called "tags", not only ctags output
+tags
+# Visual Basic project settings folder
+My Project
+# Meant for the macOS "Icon" file, but also matches a folder called "Icons"
+Icon?
+
+# Project definitions and development settings
+*.sln
+*.njsproj
+*.spec
+*.manifest
+.devcontainer/
+
+# Lock files: remove these two rules when builds must be reproducible
+package-lock.json
+Gemfile.lock
+
+# Binaries and archives
+*.dll
+*.exe
+*.lib
+*.7z
+*.zip
+*.tar
+*.tar.gz
+
+# Diagram exports
+*.drawio.png
+*.drawio.svg
+
+# =========================================================
+# 9. Project-specific rules
+# =========================================================
+kt-session.json
+downloads_audio/
+docs/scripts/**/tmp/
+docs/scripts/**/*.mp3
+docs/scripts/**/*.wav
+docs/scripts/**/*.ogg
+scripts/tmp/
+scripts/**/*.mp3
+scripts/**/*.wav
+scripts/**/*.ogg
+scripts/pdf/
+smoke-*.png
+.playwright-mcp/
+**/agent-eval-report*
+.file-manifest
+.spark-workbench-id
+0_basic-rag/output/
+3_optimization-design-ptn/03_prompt-optimization/logs
+3_optimization-design-ptn/03_prompt-optimization/results
+/Project/*/ShellExtension/MediaInfoShellExt.h
+/Project/*/ShellExtension/MediaInfoShellExt_i.c
+/Project/*/ShellExtension/MediaInfoShellExt_p.c
+*.org
+aa.md
+
+# Always track everything under the root reports/ folder,
+# except what sections 10 and 11 ignore
+!reports/**
+
+# =========================================================
+# 10. Operating system files
+# =========================================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+
+# =========================================================
+# 11. Secrets and local environment files
+# =========================================================
+.env*
+!.env.example
+!.env.sample
+*.pem
+.pypirc
