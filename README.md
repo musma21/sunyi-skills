@@ -1,6 +1,6 @@
 # sunyi-skills
 
-The public repository for Andrew's personal agent skills. Each skill is a folder in the repository root. Built from the `sunyi-repo` skeleton 1.0.0. Version 1.0.1.
+The public repository for Andrew's personal agent skills. Each skill is a folder in the repository root. Built from the `sunyi-repo` skeleton 1.0.0. Version 1.0.2.
 
 [Purpose](#purpose) · [Impact](#impact) · [Repository at a glance](#repository-at-a-glance) · [Contents](#contents) · [Quick start](#quick-start) · [Special considerations](#special-considerations) · [Security](#security) · [Version log](#version-log) · [License](#-license)
 
@@ -30,7 +30,7 @@ flowchart LR
 | Item | Path | Description |
 |---|---|---|
 | README | [README.md](README.md) | Purpose, layout and setup. |
-| Ignore rules | [.gitignore](.gitignore) | Unchanged from `sunyi-repo`. |
+| Ignore rules | [.gitignore](.gitignore) | From `sunyi-repo`, plus `skills-metadata.json` and `disabled-skills.json`. |
 | Copilot instructions | [copilot-instructions.md](.github/copilot-instructions.md) | Common rules plus rules for this repository. |
 | Instruction commentary | [compilot-instructions-commentary.md](.github/compilot-instructions-commentary.md) | The same rules with reasons. |
 | Agent commentary | [AGENTS-commentary.md](.github/AGENTS-commentary.md) | Reasons for the rules in a future `AGENTS.md`. |
@@ -87,6 +87,7 @@ This repository is public: anyone can read every pushed file and its history. Be
 
 | Version | Date | Change |
 |---|---|---|
+| 1.0.2 | 2027-01-02 | Ignored `skills-metadata.json` and `disabled-skills.json`. |
 | 1.0.1 | 2027-01-02 | Updated the introduction and security guidance for public visibility. |
 | 1.0.0 | 2027-01-02 | Repository created from `sunyi-repo` 1.0.0. |
 
@@ -96,4 +97,4 @@ This repository is public: anyone can read every pushed file and its history. Be
 
 No license has been chosen.
 
-<!-- sunyi-skills v1.0.1 - 2027-01-02 03:40 -->
+<!-- sunyi-skills v1.0.2 - 2027-01-02 14:39 -->

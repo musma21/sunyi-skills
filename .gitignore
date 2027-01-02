@@ -293,6 +293,10 @@ smoke-*.png
 *.org
 aa.md
 
+# Local agent skill state
+skills-metadata.json
+disabled-skills.json
+
 # Always track everything under the root reports/ folder,
 # except what sections 10 and 11 ignore
 !reports/**
